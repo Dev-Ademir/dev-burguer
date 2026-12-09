@@ -1,7 +1,7 @@
 import  React  from "react"
 import  ReactDOM  from "react-dom/client"
-import  { Login }  from "./containers/index"
-import GlobalStyles from "./styles/globalStyled"
+import  { Login }  from "./containers/Login"
+import GlobalStyles from "./styles/globalStyled.js"
 
 
 ReactDOM.createRoot(document.getElementById('root')).render(
