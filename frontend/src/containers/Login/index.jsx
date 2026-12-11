@@ -6,8 +6,26 @@ import { GlowingLabel } from '../../components/Button/GlowingButton.jsx';
 import { Card } from '../../components/Card';
 import { Toggle } from '../../components/Toggle';
 import GoogleLoginButton from '../../components/Button/GoogleLoginButton.jsx';
+import {yupResolver} from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+import { useForm } from 'react-hook-form';
 
 export function Login() {
+
+  const schema = yup.object().shape({
+  email: yup.string().email('Email inválido').required('Email é obrigatório'),
+  password: yup.string().min(8, 'Senha deve ter pelo menos 8 caracteres').required('Senha é obrigatória'),
+  confirmPassword: yup.string().oneOf([yup.ref('password'), null], 'Senhas não coincidem')
+});
+
+  const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: yupResolver(schema)
+  });
+
+  const onSubmit = (data) => {
+    console.log(data);
+  }
+
   const [mode, setMode] = useState('login'); 
 
   return (
@@ -28,25 +46,28 @@ export function Login() {
 
           <Toggle value={mode} onChange={setMode} />
 
-          <Form>
+          <Form onSubmit={handleSubmit(onSubmit)}>
             <InputContainer>
               <label>Email</label>
-              <input type="email" placeholder="Digite seu email" />
+              <input type="email" placeholder="Digite seu email" {...register('email')} />
+              {errors.email && <span>{errors.email.message}</span>}
             </InputContainer>
 
             <InputContainer>
               <label>Senha</label>
-              <input type="password" placeholder="Digite sua senha" />
+              <input type="password" placeholder="Digite sua senha" {...register('password')} />
+              {errors.password && <span>{errors.password.message}</span>}
             </InputContainer>
 
             {mode === 'register' && (
               <InputContainer>
                 <label>Confirmar senha</label>
-                <input type="password" placeholder="Confirme sua senha" />
+                <input type="password" placeholder="Confirme sua senha" {...register('confirmPassword')} />
+                {errors.confirmPassword && <span>{errors.confirmPassword.message}</span>}
               </InputContainer>
             )}
-            <ButtonContainer>
-            <GlowingButton type="submit">
+            <ButtonContainer type="submit">
+            <GlowingButton >
               {mode === 'login' ? (
               <GlowingLabel text="ENTRAR" groupSize={2} />
               ) : (

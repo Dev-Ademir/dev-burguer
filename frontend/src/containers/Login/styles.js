@@ -90,4 +90,10 @@ label{
     font-size: 18px;
     font-weight: 800;
     color: green;
-}`
+}
+span {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 4px;
+    font-weight: 500;
+  }`

@@ -1,10 +1,10 @@
 import { ContainerButton } from "./styles";
 import PropTypes from "prop-types";
 
-export function Button({children}) {
+export function Button({children, ...rest}) {
    
     return (
-        <ContainerButton>
+        <ContainerButton {...rest}>
             {children}
         </ContainerButton>
     )
