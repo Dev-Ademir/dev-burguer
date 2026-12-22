@@ -5,7 +5,7 @@ import { v4 } from 'uuid';
 
 class UserController {
     async store(request, response) {
-        /*console.log("REQUEST", request);*/
+        
         const schema = Yup.object({
             name: Yup.string().required(),
             email: Yup.string().email().required(),
@@ -46,14 +46,14 @@ class UserController {
         }
 
         const password_hash = await bcrypt.hash(password, 12);
-
+        
         const user = await User.create({
             id: v4(),
             name,
             email,
             password_hash,
-            admin,
-    });
+            admin: false,
+        });
 
     return response.status(201).json({
         id: user.id,
