@@ -10,6 +10,7 @@ import {yupResolver} from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { api } from '../../services/api.js'
+import { toast } from 'react-toastify';
 
 export function Login() {
 
@@ -24,10 +25,16 @@ export function Login() {
   });
 
   const onSubmit = async (data) => {
-    const response = await api.post('/session', {
-      email: data.email,
-      password: data.password,
-    });
+    const response = await toast.promise(
+      api.post('/session', {
+        email: data.email,
+        password: data.password,
+      }), {
+        pending: 'Verificando credenciais...',
+        success: 'Login realizado com sucesso!',
+        error: 'Erro ao realizar login. Verifique suas credenciais.',
+      },
+    );
     console.log(response);
   };
 
