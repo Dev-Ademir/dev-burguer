@@ -1,3 +1,4 @@
+import passport from "./config/passport.js";
 import { Router } from "express";
 import UserController from "./app/controller/User.Controller.js";
 import SessionController from "./app/controller/Session.Controller.js";
@@ -14,6 +15,32 @@ const upload = multer(multerConfig);
 
 routes.post("/users", UserController.store),
 routes.post("/sessions", SessionController.store),
+
+routes.get(
+  "/auth/google",
+  passport.authenticate("google", { scope: ["profile", "email"] }),
+);
+
+routes.get(
+  "/auth/google/callback",
+  passport.authenticate("google", {
+    session: false,
+    failureRedirect: "http://localhost:5173/login",
+  }),
+  (request, response) => {
+    const token = jwt.sign(
+      {
+        id: request.user.id,
+        admin: request.user.admin,
+        name: request.user.name,
+      },
+      authConfig.secret,
+      { expiresIn: authConfig.expiresIn },
+    );
+
+    response.redirect(`http://localhost:5173/login?token=${token}`);
+  },
+);
 
 routes.use(authMiddleware)
 routes.post("/products", adminMiddleware, upload.single("file"), ProductsController.store);

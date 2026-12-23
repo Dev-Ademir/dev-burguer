@@ -31,7 +31,7 @@ justify-content: center;
 height: 100%;
 width: 100%;
 p{
-    color: white;
+    color: green;
     font-family: "Merriweather", serif;
     font-size: 18px;
     font-weight: 800;

@@ -10,6 +10,7 @@ import { useForm } from 'react-hook-form';
 import { api } from '../../services/api.js'
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export function Login() {
   const navigate = useNavigate();
@@ -72,6 +73,9 @@ export function Login() {
             </GlowingButton>
             <GoogleLoginButton type="button" />
             </ButtonContainer>
+            <p>
+              Não possui conta? <Link to="/cadastro">CADASTRAR</Link>
+            </p>
           </Form>
 
         </Card>

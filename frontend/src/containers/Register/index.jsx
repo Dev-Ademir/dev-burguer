@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Container, LeftContainer, RightContainer, Title, Form, InputContainer, ButtonContainer } from './styles';
 import lunnar from '../../assets/lunnar.webp';
 import { GlowingButton } from '../../components/Button/GlowingButton.js';
@@ -28,23 +28,29 @@ export function Register() {
 
   const onSubmit = async (data) => {
     try {
-      await toast.promise(
+      const { status } = await toast.promise(
         api.post('/users', {
           name: data.name,
           email: data.email,
           password: data.password,
         }),
         {
-          pending: 'Cadastrando...',
-          success: 'Cadastro realizado com sucesso!',
-          error: 'Erro ao realizar cadastro. Verifique os dados.',
+          validateStatus: () => true,
         },
       );
-      navigate('/login');
-    } catch (err) {
-      console.error('Status:', err.response?.status);
-      console.error('Resposta do backend:', err.response?.data);
+      if (status === 200 || status === 201) {
+        toast.success('Cadastro criado com sucesso!');
+      } else if (status === 409) {
+        toast.error('Email já cadastrado. Faça login para continuar.');
+      } else {
+        throw new Error();
+      }
+    } catch (error) { error,
+      toast.error('Falha no sistema. Tente novamente.');
     }
+    
+      navigate('/login');
+   
   };
 
   return (
@@ -88,6 +94,9 @@ export function Register() {
                 <GlowingLabel text="CADASTRAR" groupSize={3} />
               </GlowingButton>
             </ButtonContainer>
+            <p>
+              Já possui conta? <Link to="/login">LOGAR</Link>
+            </p>
           </Form>
         </Card>
       </RightContainer>
