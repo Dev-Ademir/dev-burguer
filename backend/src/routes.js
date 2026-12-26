@@ -9,12 +9,14 @@ import authMiddleware from "./app/middleware/auth.js";
 import CategoryController from "./app/controller/Category.Controller.js";
 import adminMiddleware from "./app/middleware/admin.js";
 import OrderController from "./app/controller/Order.Controller.js";
+import jwt from "jsonwebtoken";
+import authConfig from "./config/authConfig.js";
 
 const routes = new Router();
 const upload = multer(multerConfig);
 
-routes.post("/users", UserController.store),
-routes.post("/sessions", SessionController.store),
+routes.post("/users", UserController.store);
+routes.post("/sessions", SessionController.store);
 
 routes.get(
   "/auth/google",

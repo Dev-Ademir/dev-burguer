@@ -71,7 +71,11 @@ export function Login() {
             <GlowingButton >
               <GlowingLabel text="ENTRAR" groupSize={2} />
             </GlowingButton>
-            <GoogleLoginButton type="button" />
+            <GoogleLoginButton
+              onClick={() => {
+              window.location.href = "http://localhost:3000/auth/google";
+              }}
+            />
             </ButtonContainer>
             <p>
               Não possui conta? <Link to="/cadastro">CADASTRAR</Link>

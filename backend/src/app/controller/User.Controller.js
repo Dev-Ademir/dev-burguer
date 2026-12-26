@@ -21,10 +21,11 @@ class UserController {
         }
 
         const { name, email, password, admin} = request.body;
+        const emailNormalized = email.toLowerCase().trim(); 
 
         const existingUser = await User.findOne({
             where: {
-                email,
+                email: emailNormalized,
             },
         });
         if (existingUser) {
@@ -50,7 +51,7 @@ class UserController {
         const user = await User.create({
             id: v4(),
             name,
-            email,
+            email: emailNormalized,
             password_hash,
             admin: false,
         });
