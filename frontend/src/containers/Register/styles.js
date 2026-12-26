@@ -84,6 +84,13 @@ input{
     border-radius: 5px;
     color: white;
     background: #A32C14;
+    &:-input:-webkit-autofill,
+    &:-input:-webkit-autofill:hover,
+    &:-input:-webkit-autofill:focus,
+    &:-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #A32C14 inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;}
 }
 label{
     font-family: "Merriweather", serif;

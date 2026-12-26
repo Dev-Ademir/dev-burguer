@@ -39,6 +39,9 @@ export function Register() {
         },
       );
       if (status === 200 || status === 201) {
+        setTimeout(() => {
+          navigate('/login');
+        }, 2000);
         toast.success('Cadastro criado com sucesso!');
       } else if (status === 409) {
         toast.error('Email já cadastrado. Faça login para continuar.');
