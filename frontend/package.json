@@ -16,6 +16,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.93.0",
+    "react-multi-carousel": "^2.8.6",
     "react-router-dom": "^7.18.8",
     "react-toastify": "^11.2.0",
     "styled-components": "^6.6.0",

@@ -17,8 +17,6 @@ const globalStyles = createGlobalStyle `
     button {
         cursor: pointer;
     }
-    h1 {
-    background-color: lime
-    }
+    
 `
 export default globalStyles;
